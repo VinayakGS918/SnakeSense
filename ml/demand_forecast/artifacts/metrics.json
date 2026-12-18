@@ -1,0 +1,27 @@
+{
+  "evaluation_scheme": "Rolling-origin evaluation (10 monthly origins per hospital)",
+  "is_synthetic": true,
+  "selected_model": "seasonal_ridge_fallback",
+  "best_residual_std": 6.96,
+  "models": {
+    "seasonal_naive": {
+      "wape": 0.1506,
+      "mape": 0.212,
+      "mae": 5.77,
+      "resid_std": 8.3
+    },
+    "seasonal_ridge_fallback": {
+      "wape": 0.1185,
+      "mape": 0.1474,
+      "mae": 4.54,
+      "resid_std": 6.96
+    },
+    "hist_gbm_lags_fallback": {
+      "wape": 0.4112,
+      "mape": 0.4936,
+      "mae": 15.75,
+      "resid_std": 18.38
+    }
+  },
+  "planning_disclaimer": "Forecasts, safety stock, and redistribution outputs are planning aids for human review only \u2014 not automatic medical or procurement decisions."
+}

@@ -1,0 +1,25 @@
+{
+  "total_input_records": 2184,
+  "total_cleaned_samples": 2137,
+  "rejected_count": 47,
+  "rejected_breakdown": {
+    "exact_duplicate_sha256": 36,
+    "near_duplicate_dhash": 11
+  },
+  "splits": {
+    "train": 1502,
+    "val": 314,
+    "test": 321
+  },
+  "licenses_by_source": {
+    "inaturalist_research_grade": {
+      "CC-BY-NC": 1572,
+      "CC-BY": 386,
+      "CC-BY-NC-SA": 58,
+      "CC-BY-NC-ND": 70,
+      "CC0": 33,
+      "CC-BY-SA": 15,
+      "CC-BY-ND": 3
+    }
+  }
+}

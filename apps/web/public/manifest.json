@@ -1,0 +1,9 @@
+{
+  "name": "SnakeSense Emergency Response",
+  "short_name": "SnakeSense",
+  "description": "Snakebite emergency hospital finder, first-aid guide, and coordination system.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#b91c1c"
+}

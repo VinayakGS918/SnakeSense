@@ -1,0 +1,64 @@
+{
+  "evaluation_scheme": "TimeSeriesSplit (3 expanding temporal folds)",
+  "is_synthetic": true,
+  "selected_model": "sklearn_poisson_glm",
+  "models": {
+    "sklearn_poisson_glm": {
+      "mae": 2.9314,
+      "rmse": 4.1614,
+      "calibration_pred_to_obs_ratio": 0.9467
+    },
+    "hist_gbm_poisson_fallback": {
+      "mae": 3.0752,
+      "rmse": 4.3794,
+      "calibration_pred_to_obs_ratio": 0.9847
+    }
+  },
+  "by_region": {
+    "Bengaluru Urban": {
+      "samples": 54,
+      "mean_observed": 1.48,
+      "glm_mae": 1.322,
+      "gbm_mae": 1.459,
+      "glm_rmse": 1.627,
+      "gbm_rmse": 1.857,
+      "coverage_score_mean": 0.91
+    },
+    "Mandya": {
+      "samples": 54,
+      "mean_observed": 7.98,
+      "glm_mae": 3.7,
+      "gbm_mae": 3.826,
+      "glm_rmse": 5.191,
+      "gbm_rmse": 5.105,
+      "coverage_score_mean": 0.7
+    },
+    "Mysuru": {
+      "samples": 54,
+      "mean_observed": 5.89,
+      "glm_mae": 3.323,
+      "gbm_mae": 3.382,
+      "glm_rmse": 4.526,
+      "gbm_rmse": 4.741,
+      "coverage_score_mean": 0.69
+    },
+    "Ramanagara": {
+      "samples": 54,
+      "mean_observed": 6.5,
+      "glm_mae": 3.441,
+      "gbm_mae": 3.474,
+      "glm_rmse": 4.379,
+      "gbm_rmse": 4.591,
+      "coverage_score_mean": 0.65
+    },
+    "Tumakuru": {
+      "samples": 54,
+      "mean_observed": 6.43,
+      "glm_mae": 2.871,
+      "gbm_mae": 3.235,
+      "glm_rmse": 4.164,
+      "gbm_rmse": 4.779,
+      "coverage_score_mean": 0.57
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "num_samples": 32,
+  "top1_accuracy": 0.875,
+  "top3_accuracy": 1.0,
+  "macro_f1": 0.8625,
+  "ece_uncalibrated": 0.101431,
+  "ece_calibrated": 0.095104,
+  "abstain_threshold": 0.55,
+  "abstain_rate": 0.0625,
+  "venomous_vs_harmless_confusion_matrix": {
+    "labels": [
+      "non_venomous (0)",
+      "venomous (1)"
+    ],
+    "matrix": [
+      [
+        12,
+        2
+      ],
+      [
+        0,
+        18
+      ]
+    ],
+    "tn": 12,
+    "fp": 2,
+    "fn": 0,
+    "tp": 18,
+    "venomous_sensitivity": 1.0
+  },
+  "per_species": {
+    "naja_naja": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    },
+    "daboia_russelii": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+    },
+    "bungarus_caeruleus": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    },
+    "echis_carinatus": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    },
+    "naja_kaouthia": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    },
+    "ophiophagus_hannah": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    },
+    "bungarus_fasciatus": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    },
+    "hypnale_hypnale": {
+      "precision": 0.6667,
+      "recall": 1.0,
+      "f1": 0.8,
+      "support": 2
+    },
+    "trimeresurus_gramineus": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    },
+    "ahaetulla_nasuta": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    },
+    "boiga_trigonata": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    },
+    "ptyas_mucosa": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    },
+    "lycodon_aulicus": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    },
+    "fowlea_piscator": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    },
+    "python_molurus": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    },
+    "eryx_conicus": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+    }
+  },
+  "temperature": 0.9091,
+  "backbone": "efficientnet_b0",
+  "trained_on_synthetic_data": true
+}

@@ -1,0 +1,29 @@
+# Dependencies & Build Outputs
+node_modules/
+apps/web/.next/
+apps/web/out/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Local Environment & Databases
+.env
+.env.local
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs & OS Artifacts
+*.log
+.DS_Store
+Thumbs.db
+
+# Large Raw Training Datasets (download/prepare locally; keep repo < 100 MB for GitHub)
+ml/snake_id/data_real/raw_images/
+*.zip
+*.tar.gz
+*.tmp

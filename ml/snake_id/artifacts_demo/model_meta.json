@@ -1,0 +1,27 @@
+{
+  "model_version": "efficientnet_b0-venom-aware-v1",
+  "backbone": "efficientnet_b0",
+  "species_ids": [
+    "naja_naja",
+    "daboia_russelii",
+    "bungarus_caeruleus",
+    "echis_carinatus",
+    "naja_kaouthia",
+    "ophiophagus_hannah",
+    "bungarus_fasciatus",
+    "hypnale_hypnale",
+    "trimeresurus_gramineus",
+    "ahaetulla_nasuta",
+    "boiga_trigonata",
+    "ptyas_mucosa",
+    "lycodon_aulicus",
+    "fowlea_piscator",
+    "python_molurus",
+    "eryx_conicus"
+  ],
+  "image_size": 96,
+  "temperature": 0.9091,
+  "abstain_threshold": 0.55,
+  "trained_on_synthetic_data": true,
+  "weights_path": "C:\\Users\\Vinayak\\Desktop\\Toursphere\\snakesense\\ml\\snake_id\\artifacts_demo\\weights.pt"
+}

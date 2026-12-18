@@ -1,0 +1,263 @@
+[
+  {
+    "species_id": "naja_naja",
+    "common_name": "Indian Spectacled Cobra",
+    "scientific_name": "Naja naja",
+    "venom_status": "venomous",
+    "license": "CC-BY-NC-ND",
+    "observation_id": "INAT-406308276",
+    "file": "/sample_snakes/naja_naja.jpg"
+  },
+  {
+    "species_id": "daboia_russelii",
+    "common_name": "Russell's Viper",
+    "scientific_name": "Daboia russelii",
+    "venom_status": "venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-180882686",
+    "file": "/sample_snakes/daboia_russelii.jpg"
+  },
+  {
+    "species_id": "bungarus_caeruleus",
+    "common_name": "Common Krait",
+    "scientific_name": "Bungarus caeruleus",
+    "venom_status": "venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-418373916",
+    "file": "/sample_snakes/bungarus_caeruleus.jpg"
+  },
+  {
+    "species_id": "echis_carinatus",
+    "common_name": "Saw-scaled Viper",
+    "scientific_name": "Echis carinatus",
+    "venom_status": "venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-28925813",
+    "file": "/sample_snakes/echis_carinatus.jpg"
+  },
+  {
+    "species_id": "naja_kaouthia",
+    "common_name": "Monocled Cobra",
+    "scientific_name": "Naja kaouthia",
+    "venom_status": "venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-244353585",
+    "file": "/sample_snakes/naja_kaouthia.jpg"
+  },
+  {
+    "species_id": "naja_oxiana",
+    "common_name": "Caspian (Black) Cobra",
+    "scientific_name": "Naja oxiana",
+    "venom_status": "venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-373006986",
+    "file": "/sample_snakes/naja_oxiana.jpg"
+  },
+  {
+    "species_id": "ophiophagus_hannah",
+    "common_name": "King Cobra",
+    "scientific_name": "Ophiophagus hannah",
+    "venom_status": "venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-224635096",
+    "file": "/sample_snakes/ophiophagus_hannah.jpg"
+  },
+  {
+    "species_id": "bungarus_fasciatus",
+    "common_name": "Banded Krait",
+    "scientific_name": "Bungarus fasciatus",
+    "venom_status": "venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-380784897",
+    "file": "/sample_snakes/bungarus_fasciatus.jpg"
+  },
+  {
+    "species_id": "bungarus_niger",
+    "common_name": "Greater Black Krait",
+    "scientific_name": "Bungarus niger",
+    "venom_status": "venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-294229514",
+    "file": "/sample_snakes/bungarus_niger.jpg"
+  },
+  {
+    "species_id": "hypnale_hypnale",
+    "common_name": "Hump-nosed Pit Viper",
+    "scientific_name": "Hypnale hypnale",
+    "venom_status": "venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-101464880",
+    "file": "/sample_snakes/hypnale_hypnale.jpg"
+  },
+  {
+    "species_id": "trimeresurus_gramineus",
+    "common_name": "Bamboo Pit Viper",
+    "scientific_name": "Trimeresurus gramineus",
+    "venom_status": "venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-395818479",
+    "file": "/sample_snakes/trimeresurus_gramineus.jpg"
+  },
+  {
+    "species_id": "trimeresurus_malabaricus",
+    "common_name": "Malabar Pit Viper",
+    "scientific_name": "Trimeresurus malabaricus",
+    "venom_status": "venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-123833413",
+    "file": "/sample_snakes/trimeresurus_malabaricus.jpg"
+  },
+  {
+    "species_id": "trimeresurus_albolabris",
+    "common_name": "White-lipped Pit Viper",
+    "scientific_name": "Trimeresurus albolabris",
+    "venom_status": "venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-184865211",
+    "file": "/sample_snakes/trimeresurus_albolabris.jpg"
+  },
+  {
+    "species_id": "calliophis_melanurus",
+    "common_name": "Slender Coral Snake",
+    "scientific_name": "Calliophis melanurus",
+    "venom_status": "venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-187101810",
+    "file": "/sample_snakes/calliophis_melanurus.jpg"
+  },
+  {
+    "species_id": "rhabdophis_subminiatus",
+    "common_name": "Red-necked Keelback",
+    "scientific_name": "Rhabdophis subminiatus",
+    "venom_status": "venomous",
+    "license": "CC-BY-NC-ND",
+    "observation_id": "INAT-265671704",
+    "file": "/sample_snakes/rhabdophis_subminiatus.jpg"
+  },
+  {
+    "species_id": "ahaetulla_nasuta",
+    "common_name": "Long-nosed Green Vine Snake",
+    "scientific_name": "Ahaetulla nasuta",
+    "venom_status": "mildly_venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-19639537",
+    "file": "/sample_snakes/ahaetulla_nasuta.jpg"
+  },
+  {
+    "species_id": "boiga_trigonata",
+    "common_name": "Common Cat Snake",
+    "scientific_name": "Boiga trigonata",
+    "venom_status": "mildly_venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-187882854",
+    "file": "/sample_snakes/boiga_trigonata.jpg"
+  },
+  {
+    "species_id": "cerberus_rynchops",
+    "common_name": "Dog-faced Water Snake",
+    "scientific_name": "Cerberus rynchops",
+    "venom_status": "mildly_venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-161034874",
+    "file": "/sample_snakes/cerberus_rynchops.jpg"
+  },
+  {
+    "species_id": "ptyas_mucosa",
+    "common_name": "Indian Rat Snake",
+    "scientific_name": "Ptyas mucosa",
+    "venom_status": "non_venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-343083074",
+    "file": "/sample_snakes/ptyas_mucosa.jpg"
+  },
+  {
+    "species_id": "lycodon_aulicus",
+    "common_name": "Common Wolf Snake",
+    "scientific_name": "Lycodon aulicus",
+    "venom_status": "non_venomous",
+    "license": "CC-BY",
+    "observation_id": "INAT-77217772",
+    "file": "/sample_snakes/lycodon_aulicus.jpg"
+  },
+  {
+    "species_id": "fowlea_piscator",
+    "common_name": "Checkered Keelback (Water Snake)",
+    "scientific_name": "Fowlea piscator",
+    "venom_status": "non_venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-154284146",
+    "file": "/sample_snakes/fowlea_piscator.jpg"
+  },
+  {
+    "species_id": "python_molurus",
+    "common_name": "Indian Rock Python",
+    "scientific_name": "Python molurus",
+    "venom_status": "non_venomous",
+    "license": "CC-BY",
+    "observation_id": "INAT-102008321",
+    "file": "/sample_snakes/python_molurus.jpg"
+  },
+  {
+    "species_id": "eryx_conicus",
+    "common_name": "Rough-scaled Sand Boa",
+    "scientific_name": "Eryx conicus",
+    "venom_status": "non_venomous",
+    "license": "CC-BY",
+    "observation_id": "INAT-252491833",
+    "file": "/sample_snakes/eryx_conicus.jpg"
+  },
+  {
+    "species_id": "eryx_johnii",
+    "common_name": "Red Sand Boa",
+    "scientific_name": "Eryx johnii",
+    "venom_status": "non_venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-300874625",
+    "file": "/sample_snakes/eryx_johnii.jpg"
+  },
+  {
+    "species_id": "coelognathus_helena",
+    "common_name": "Common Trinket Snake",
+    "scientific_name": "Coelognathus helena",
+    "venom_status": "non_venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-322001066",
+    "file": "/sample_snakes/coelognathus_helena.jpg"
+  },
+  {
+    "species_id": "oligodon_arnensis",
+    "common_name": "Banded Kukri Snake",
+    "scientific_name": "Oligodon arnensis",
+    "venom_status": "non_venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-106224978",
+    "file": "/sample_snakes/oligodon_arnensis.jpg"
+  },
+  {
+    "species_id": "dendrelaphis_tristis",
+    "common_name": "Common Bronzeback Tree Snake",
+    "scientific_name": "Dendrelaphis tristis",
+    "venom_status": "non_venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-407999491",
+    "file": "/sample_snakes/dendrelaphis_tristis.jpg"
+  },
+  {
+    "species_id": "amphiesma_stolatum",
+    "common_name": "Buff-striped Keelback",
+    "scientific_name": "Amphiesma stolatum",
+    "venom_status": "non_venomous",
+    "license": "CC-BY-NC",
+    "observation_id": "INAT-88563552",
+    "file": "/sample_snakes/amphiesma_stolatum.jpg"
+  },
+  {
+    "species_id": "unknown_unclear",
+    "common_name": "Unclear / Non-Snake Image (Abstain Test)",
+    "scientific_name": "Out-of-distribution test image",
+    "venom_status": "unknown",
+    "license": "CC0",
+    "observation_id": "ABSTAIN-TEST",
+    "file": "/sample_snakes/unknown_unclear.png"
+  }
+]

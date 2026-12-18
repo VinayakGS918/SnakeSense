@@ -1,0 +1,223 @@
+{
+  "info": {
+    "name": "SnakeSense API v1 (Phases 1-5)",
+    "description": "Emergency snakebite response, hospital ranking, antivenom inventory, optional identification, aggregated risk mapping, demand forecasting, and retrieval-only guidance.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000/api/v1" },
+    { "key": "token", "value": "" },
+    { "key": "hospitalId", "value": "" },
+    { "key": "incidentId", "value": "" },
+    { "key": "reporterToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Phase 1 - Health Check",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8000/health"
+      }
+    },
+    {
+      "name": "Phase 1 - Get Static First Aid Guidance (en/kn/hi, No Auth)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/guidance/first-aid?lang=en"
+      }
+    },
+    {
+      "name": "Phase 1 - Find Ranked Nearby Hospitals",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/hospitals/nearby?lat=12.9716&lon=77.5946&radius_km=100&symptoms=swelling"
+      }
+    },
+    {
+      "name": "Phase 1 - Report Snakebite Incident (Anonymous Allowed)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/incidents",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"latitude\": 12.9716,\n  \"longitude\": 77.5946,\n  \"location_source\": \"manual\",\n  \"location_label\": \"Near Central Bus Stand\",\n  \"victim_age_band\": \"18-40\",\n  \"symptoms\": [\"swelling\", \"severe_pain\"],\n  \"bite_time_minutes_ago\": 20,\n  \"send_pre_alert\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Phase 1 - Staff / Admin Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"staff.victoria@snakesense.org\",\n  \"password\": \"HospitalStaff!2026\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Phase 1 - Verify Hospital Antivenom Stock Now",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/hospitals/{{hospitalId}}/stock/verify-now"
+      }
+    },
+    {
+      "name": "Phase 1 - List Incoming Incidents (Hospital Staff / Admin)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/incidents/incoming"
+      }
+    },
+    {
+      "name": "Phase 2 - Optional Snake Identification (Image Upload)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/identify?lang=en",
+        "body": {
+          "mode": "formdata",
+          "formdata": [{ "key": "file", "type": "file", "src": "" }]
+        }
+      }
+    },
+    {
+      "name": "Phase 3 - Aggregated Monthly Risk Map (GeoJSON)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/risk-map?month=7"
+      }
+    },
+    {
+      "name": "Phase 3 - Risk Map Time-CV Metrics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/risk-map/metrics"
+      }
+    },
+    {
+      "name": "Phase 4 - Hospital Demand Plan & Expiry Redistribution (Admin/Staff)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/forecasts/hospitals"
+      }
+    },
+    {
+      "name": "Phase 4 - Demand Forecasting Rolling-Origin Metrics",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/forecasts/metrics"
+      }
+    },
+    {
+      "name": "Phase 5 - Multilingual Retrieval-Only Guidance Assistant",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/assistant/query",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"Should I tie a tight rope or tourniquet above the bite?\",\n  \"lang\": \"en\"\n}"
+        }
+      }
+    },
+    {
+      "name": "v2 Phase A - Dispatch 108 Ambulance (Mock Adapter)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "X-Reporter-Token", "value": "{{reporterToken}}" }],
+        "url": "{{baseUrl}}/incidents/{{incidentId}}/dispatch-108"
+      }
+    },
+    {
+      "name": "v2 Phase A - Get Pre-Arrival Clinical Handover Card",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-Reporter-Token", "value": "{{reporterToken}}" }],
+        "url": "{{baseUrl}}/incidents/{{incidentId}}/handover"
+      }
+    },
+    {
+      "name": "v2 Phase A - Twilio Missed-Call / IVR SMS Fallback",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/webhooks/ivr/missed-call-json",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"From\": \"+919900112233\",\n  \"district\": \"Ramanagara\",\n  \"Digits\": \"2\"\n}"
+        }
+      }
+    },
+    {
+      "name": "v2 Phase A - Update Live Hospital Readiness (ICU/Ventilator/Physician)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/hospitals/{{hospitalId}}/readiness",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"icu_beds_available\": 6,\n  \"ventilators_available\": 3,\n  \"blood_bank_ready\": true,\n  \"physician_on_duty\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "v2 Phase B - List Admin-Verified Snake Rescuers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/community/rescuers?district=Mandya"
+      }
+    },
+    {
+      "name": "v2 Phase B - Subscribe Seasonal Risk SMS Alerts (DPDP Opt-In)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/community/alerts/subscribe",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"phone\": \"+919900112233\",\n  \"district\": \"Ramanagara\",\n  \"preferred_language\": \"kn\",\n  \"consent_given\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "v2 Phase C - Record Anonymized Case Outcome",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/incidents/{{incidentId}}/outcome",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"arrival_delay_minutes\": 35,\n  \"outcome\": \"recovered\",\n  \"complications\": [],\n  \"asv_reaction\": false,\n  \"vials_used\": 10\n}"
+        }
+      }
+    },
+    {
+      "name": "v2 Phase C - Trigger 24h Stock Verification SMS Loop (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/admin/stock/send-verification-prompts"
+      }
+    },
+    {
+      "name": "v2 Phase C - Export Privacy-Safe Gov Summary CSV (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/admin/reports/summary.csv"
+      }
+    }
+  ]
+}

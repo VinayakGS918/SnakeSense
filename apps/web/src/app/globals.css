@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "leaflet/dist/leaflet.css";
+
+.hc-mode a:focus,
+.hc-mode button:focus,
+.hc-mode input:focus,
+.hc-mode select:focus {
+  outline: 3px solid #facc15 !important;
+  outline-offset: 2px;
+}

@@ -1,0 +1,18 @@
+{
+  "total_input_records": 224,
+  "total_cleaned_samples": 221,
+  "rejected_count": 3,
+  "rejected_breakdown": {
+    "near_duplicate_dhash": 3
+  },
+  "splits": {
+    "train": 157,
+    "val": 32,
+    "test": 32
+  },
+  "licenses_by_source": {
+    "synthetic_snakesense_fixture": {
+      "CC0-1.0-SYNTHETIC-TEST-ONLY": 221
+    }
+  }
+}

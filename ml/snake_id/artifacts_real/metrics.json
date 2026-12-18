@@ -1,0 +1,205 @@
+{
+  "num_samples": 321,
+  "top1_accuracy": 0.5109,
+  "top3_accuracy": 0.7227,
+  "macro_f1": 0.4973,
+  "ece_uncalibrated": 0.078805,
+  "ece_calibrated": 0.071091,
+  "abstain_threshold": 0.4,
+  "abstain_rate": 0.4081,
+  "venomous_vs_harmless_confusion_matrix": {
+    "labels": [
+      "non_venomous (0)",
+      "venomous (1)"
+    ],
+    "matrix": [
+      [
+        113,
+        39
+      ],
+      [
+        50,
+        119
+      ]
+    ],
+    "tn": 113,
+    "fp": 39,
+    "fn": 50,
+    "tp": 119,
+    "venomous_sensitivity": 0.7041
+  },
+  "per_species": {
+    "naja_naja": {
+      "precision": 0.3333,
+      "recall": 0.1111,
+      "f1": 0.1667,
+      "support": 9
+    },
+    "daboia_russelii": {
+      "precision": 0.5,
+      "recall": 0.8,
+      "f1": 0.6154,
+      "support": 10
+    },
+    "bungarus_caeruleus": {
+      "precision": 0.25,
+      "recall": 0.1667,
+      "f1": 0.2,
+      "support": 12
+    },
+    "echis_carinatus": {
+      "precision": 0.7778,
+      "recall": 0.5833,
+      "f1": 0.6667,
+      "support": 12
+    },
+    "naja_kaouthia": {
+      "precision": 0.0588,
+      "recall": 0.1111,
+      "f1": 0.0769,
+      "support": 9
+    },
+    "naja_oxiana": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 7
+    },
+    "ophiophagus_hannah": {
+      "precision": 0.4,
+      "recall": 0.3333,
+      "f1": 0.3636,
+      "support": 12
+    },
+    "bungarus_fasciatus": {
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1": 0.6667,
+      "support": 10
+    },
+    "bungarus_niger": {
+      "precision": 0.5714,
+      "recall": 0.4,
+      "f1": 0.4706,
+      "support": 10
+    },
+    "hypnale_hypnale": {
+      "precision": 0.7857,
+      "recall": 0.8462,
+      "f1": 0.8148,
+      "support": 13
+    },
+    "trimeresurus_gramineus": {
+      "precision": 0.4615,
+      "recall": 0.4286,
+      "f1": 0.4444,
+      "support": 14
+    },
+    "trimeresurus_malabaricus": {
+      "precision": 0.8889,
+      "recall": 0.6667,
+      "f1": 0.7619,
+      "support": 12
+    },
+    "trimeresurus_albolabris": {
+      "precision": 0.5,
+      "recall": 0.4286,
+      "f1": 0.4615,
+      "support": 14
+    },
+    "calliophis_melanurus": {
+      "precision": 0.48,
+      "recall": 1.0,
+      "f1": 0.6486,
+      "support": 12
+    },
+    "rhabdophis_subminiatus": {
+      "precision": 0.6667,
+      "recall": 0.4615,
+      "f1": 0.5455,
+      "support": 13
+    },
+    "ahaetulla_nasuta": {
+      "precision": 0.6364,
+      "recall": 0.7778,
+      "f1": 0.7,
+      "support": 9
+    },
+    "boiga_trigonata": {
+      "precision": 0.5385,
+      "recall": 0.6364,
+      "f1": 0.5833,
+      "support": 11
+    },
+    "cerberus_rynchops": {
+      "precision": 0.4167,
+      "recall": 0.3846,
+      "f1": 0.4,
+      "support": 13
+    },
+    "ptyas_mucosa": {
+      "precision": 0.3846,
+      "recall": 0.4167,
+      "f1": 0.4,
+      "support": 12
+    },
+    "lycodon_aulicus": {
+      "precision": 0.2941,
+      "recall": 0.4167,
+      "f1": 0.3448,
+      "support": 12
+    },
+    "fowlea_piscator": {
+      "precision": 0.3333,
+      "recall": 0.3846,
+      "f1": 0.3571,
+      "support": 13
+    },
+    "python_molurus": {
+      "precision": 0.6667,
+      "recall": 0.5,
+      "f1": 0.5714,
+      "support": 12
+    },
+    "eryx_conicus": {
+      "precision": 0.7,
+      "recall": 0.5385,
+      "f1": 0.6087,
+      "support": 13
+    },
+    "eryx_johnii": {
+      "precision": 0.5625,
+      "recall": 0.8182,
+      "f1": 0.6667,
+      "support": 11
+    },
+    "coelognathus_helena": {
+      "precision": 0.6667,
+      "recall": 0.6,
+      "f1": 0.6316,
+      "support": 10
+    },
+    "oligodon_arnensis": {
+      "precision": 0.8,
+      "recall": 0.3333,
+      "f1": 0.4706,
+      "support": 12
+    },
+    "dendrelaphis_tristis": {
+      "precision": 0.6,
+      "recall": 0.5,
+      "f1": 0.5455,
+      "support": 12
+    },
+    "amphiesma_stolatum": {
+      "precision": 0.6667,
+      "recall": 0.8333,
+      "f1": 0.7407,
+      "support": 12
+    }
+  },
+  "temperature": 0.906,
+  "backbone": "convnext_tiny",
+  "best_val_accuracy": 0.5318,
+  "trained_on_synthetic_data": false
+}

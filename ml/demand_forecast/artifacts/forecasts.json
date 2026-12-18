@@ -1,0 +1,86 @@
+[
+  {
+    "hospital_name": "K.R. Hospital (Mysuru Medical College)",
+    "district": "Mysuru",
+    "forecast_month": "Next Month (M01)",
+    "predicted_vials": 19.4,
+    "prediction_interval_95": [
+      13.3,
+      25.4
+    ],
+    "recommended_safety_stock_vials": 6,
+    "target_stock_level_vials": 26,
+    "recent_3m_avg_vials": 39.3,
+    "is_synthetic": true
+  },
+  {
+    "hospital_name": "Kanakapura Taluk General Hospital",
+    "district": "Ramanagara",
+    "forecast_month": "Next Month (M01)",
+    "predicted_vials": 7.5,
+    "prediction_interval_95": [
+      0.0,
+      22.1
+    ],
+    "recommended_safety_stock_vials": 13,
+    "target_stock_level_vials": 21,
+    "recent_3m_avg_vials": 18.0,
+    "is_synthetic": true
+  },
+  {
+    "hospital_name": "Mandya Institute of Medical Sciences (MIMS)",
+    "district": "Mandya",
+    "forecast_month": "Next Month (M01)",
+    "predicted_vials": 22.1,
+    "prediction_interval_95": [
+      14.5,
+      29.8
+    ],
+    "recommended_safety_stock_vials": 7,
+    "target_stock_level_vials": 30,
+    "recent_3m_avg_vials": 38.7,
+    "is_synthetic": true
+  },
+  {
+    "hospital_name": "Ramanagara District Hospital",
+    "district": "Ramanagara",
+    "forecast_month": "Next Month (M01)",
+    "predicted_vials": 17.2,
+    "prediction_interval_95": [
+      0.0,
+      37.3
+    ],
+    "recommended_safety_stock_vials": 17,
+    "target_stock_level_vials": 35,
+    "recent_3m_avg_vials": 29.3,
+    "is_synthetic": true
+  },
+  {
+    "hospital_name": "St. John's Medical College Hospital",
+    "district": "Bengaluru Urban",
+    "forecast_month": "Next Month (M01)",
+    "predicted_vials": 9.5,
+    "prediction_interval_95": [
+      0.0,
+      24.6
+    ],
+    "recommended_safety_stock_vials": 13,
+    "target_stock_level_vials": 23,
+    "recent_3m_avg_vials": 25.3,
+    "is_synthetic": true
+  },
+  {
+    "hospital_name": "Victoria Hospital & Snakebite Care Unit",
+    "district": "Bengaluru Urban",
+    "forecast_month": "Next Month (M01)",
+    "predicted_vials": 14.3,
+    "prediction_interval_95": [
+      3.5,
+      25.1
+    ],
+    "recommended_safety_stock_vials": 10,
+    "target_stock_level_vials": 25,
+    "recent_3m_avg_vials": 29.3,
+    "is_synthetic": true
+  }
+]

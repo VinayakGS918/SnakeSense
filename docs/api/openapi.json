@@ -1,0 +1,5437 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SnakeSense API",
+    "description": "SnakeSense emergency response & hospital coordination platform. Safety note: SnakeSense informs and coordinates; it never prescribes antivenom or dosage.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health Check",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Health Check Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Register Citizen",
+        "operationId": "register_citizen_api_v1_auth_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserRegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Login",
+        "operationId": "login_api_v1_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Get Me",
+        "operationId": "get_me_api_v1_auth_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserRead"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/admin/users": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Admin Create User",
+        "operationId": "admin_create_user_api_v1_auth_admin_users_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminCreateUserRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/hospitals/nearby": {
+      "get": {
+        "tags": [
+          "Hospitals"
+        ],
+        "summary": "Get Nearby Hospitals",
+        "operationId": "get_nearby_hospitals_api_v1_hospitals_nearby_get",
+        "parameters": [
+          {
+            "name": "lat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "maximum": 90.0,
+              "minimum": -90.0,
+              "title": "Lat"
+            }
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "maximum": 180.0,
+              "minimum": -180.0,
+              "title": "Lon"
+            }
+          },
+          {
+            "name": "radius_km",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 500.0,
+                  "exclusiveMinimum": 0.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Radius Km"
+            }
+          },
+          {
+            "name": "symptoms",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Symptoms"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NearbyHospitalsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hospitals": {
+      "get": {
+        "tags": [
+          "Hospitals"
+        ],
+        "summary": "List Hospitals",
+        "operationId": "list_hospitals_api_v1_hospitals_get",
+        "parameters": [
+          {
+            "name": "district",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "District"
+            }
+          },
+          {
+            "name": "include_inactive",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Inactive"
+            }
+          },
+          {
+            "name": "include_unapproved",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Unapproved"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HospitalRead"
+                  },
+                  "title": "Response List Hospitals Api V1 Hospitals Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Hospitals"
+        ],
+        "summary": "Create Hospital",
+        "operationId": "create_hospital_api_v1_hospitals_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HospitalCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HospitalRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hospitals/{hospital_id}": {
+      "get": {
+        "tags": [
+          "Hospitals"
+        ],
+        "summary": "Get Hospital",
+        "operationId": "get_hospital_api_v1_hospitals__hospital_id__get",
+        "parameters": [
+          {
+            "name": "hospital_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Hospital Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HospitalRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Hospitals"
+        ],
+        "summary": "Update Hospital",
+        "operationId": "update_hospital_api_v1_hospitals__hospital_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "hospital_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Hospital Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HospitalUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HospitalRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hospitals/{hospital_id}/readiness": {
+      "patch": {
+        "tags": [
+          "Hospitals"
+        ],
+        "summary": "Update Hospital Readiness",
+        "operationId": "update_hospital_readiness_api_v1_hospitals__hospital_id__readiness_patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "hospital_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Hospital Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HospitalReadinessUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HospitalRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hospitals/{hospital_id}/stock": {
+      "get": {
+        "tags": [
+          "Antivenom Stock"
+        ],
+        "summary": "Read Hospital Stock",
+        "operationId": "read_hospital_stock_api_v1_hospitals__hospital_id__stock_get",
+        "parameters": [
+          {
+            "name": "hospital_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Hospital Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HospitalStockDashboard"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Antivenom Stock"
+        ],
+        "summary": "Add Stock Batch",
+        "operationId": "add_stock_batch_api_v1_hospitals__hospital_id__stock_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "hospital_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Hospital Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StockCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hospitals/{hospital_id}/stock/{batch_id}": {
+      "patch": {
+        "tags": [
+          "Antivenom Stock"
+        ],
+        "summary": "Patch Stock Batch",
+        "operationId": "patch_stock_batch_api_v1_hospitals__hospital_id__stock__batch_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "hospital_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Hospital Id"
+            }
+          },
+          {
+            "name": "batch_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Batch Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StockUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Antivenom Stock"
+        ],
+        "summary": "Delete Stock Batch",
+        "operationId": "delete_stock_batch_api_v1_hospitals__hospital_id__stock__batch_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "hospital_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Hospital Id"
+            }
+          },
+          {
+            "name": "batch_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Batch Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hospitals/{hospital_id}/stock/verify-now": {
+      "post": {
+        "tags": [
+          "Antivenom Stock"
+        ],
+        "summary": "Verify Now",
+        "operationId": "verify_now_api_v1_hospitals__hospital_id__stock_verify_now_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "hospital_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Hospital Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HospitalStockDashboard"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stock/expiry-alerts": {
+      "get": {
+        "tags": [
+          "Antivenom Stock"
+        ],
+        "summary": "Get Expiry Alerts",
+        "operationId": "get_expiry_alerts_api_v1_stock_expiry_alerts_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ExpiryAlertItem"
+                  },
+                  "type": "array",
+                  "title": "Response Get Expiry Alerts Api V1 Stock Expiry Alerts Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/incidents": {
+      "post": {
+        "tags": [
+          "Incidents"
+        ],
+        "summary": "Report Incident",
+        "description": "Create a snakebite incident report. Works with or without authentication.",
+        "operationId": "report_incident_api_v1_incidents_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IncidentCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IncidentCreatedResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/incidents/incoming": {
+      "get": {
+        "tags": [
+          "Incidents"
+        ],
+        "summary": "List Incoming Incidents",
+        "description": "Incoming incidents queue for hospital staff and admins.\nSafety rule: Individual victim locations are never exposed publicly.",
+        "operationId": "list_incoming_incidents_api_v1_incidents_incoming_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "hospital_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Hospital Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/IncidentRead"
+                  },
+                  "title": "Response List Incoming Incidents Api V1 Incidents Incoming Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/incidents/{incident_id}": {
+      "get": {
+        "tags": [
+          "Incidents"
+        ],
+        "summary": "Get Incident",
+        "operationId": "get_incident_api_v1_incidents__incident_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "incident_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Incident Id"
+            }
+          },
+          {
+            "name": "X-Reporter-Token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Reporter-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IncidentRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/incidents/{incident_id}/status": {
+      "patch": {
+        "tags": [
+          "Incidents"
+        ],
+        "summary": "Patch Incident Status",
+        "operationId": "patch_incident_status_api_v1_incidents__incident_id__status_patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "incident_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Incident Id"
+            }
+          },
+          {
+            "name": "X-Reporter-Token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Reporter-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IncidentStatusUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IncidentRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/incidents/{incident_id}/pre-alert": {
+      "post": {
+        "tags": [
+          "Incidents"
+        ],
+        "summary": "Trigger Pre Alert",
+        "operationId": "trigger_pre_alert_api_v1_incidents__incident_id__pre_alert_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "incident_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Incident Id"
+            }
+          },
+          {
+            "name": "X-Reporter-Token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Reporter-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IncidentPreAlertRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Trigger Pre Alert Api V1 Incidents  Incident Id  Pre Alert Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/incidents/{incident_id}/dispatch-108": {
+      "post": {
+        "tags": [
+          "Incidents"
+        ],
+        "summary": "Request 108 Ambulance",
+        "description": "Dispatch victim coordinates, severity flags, and assigned hospital to the 108 adapter and log attempt.",
+        "operationId": "request_108_ambulance_api_v1_incidents__incident_id__dispatch_108_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "incident_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Incident Id"
+            }
+          },
+          {
+            "name": "X-Reporter-Token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Reporter-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AmbulanceDispatchRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/incidents/{incident_id}/handover": {
+      "get": {
+        "tags": [
+          "Incidents"
+        ],
+        "summary": "Get Incident Handover",
+        "description": "Return chronological Pre-Arrival Clinical Handover summary for receiving emergency physicians.",
+        "operationId": "get_incident_handover_api_v1_incidents__incident_id__handover_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "incident_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Incident Id"
+            }
+          },
+          {
+            "name": "X-Reporter-Token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Reporter-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HandoverCardResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/guidance/first-aid": {
+      "get": {
+        "tags": [
+          "First Aid Guidance"
+        ],
+        "summary": "Read First Aid Guidance",
+        "description": "Returns static clinician-reviewed WHO/MoHFW first-aid guidance without requiring authentication.",
+        "operationId": "read_first_aid_guidance_api_v1_guidance_first_aid_get",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "en",
+                "kn",
+                "hi",
+                "ta"
+              ],
+              "type": "string",
+              "default": "en",
+              "title": "Lang"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FirstAidGuidanceResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/identify": {
+      "post": {
+        "tags": [
+          "Optional Snake Identification"
+        ],
+        "summary": "Identify Snake",
+        "description": "Optional Phase 2 snake identification endpoint.\nNever delays hospital transport and always returns the required safety banner.",
+        "operationId": "identify_snake_api_v1_identify_post",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "en",
+                "kn",
+                "hi",
+                "ta"
+              ],
+              "type": "string",
+              "default": "en",
+              "title": "Lang"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_identify_snake_api_v1_identify_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SnakeIdentifyResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/identify/metrics": {
+      "get": {
+        "tags": [
+          "Optional Snake Identification"
+        ],
+        "summary": "Read Identification Metrics",
+        "description": "Return latest evaluation metrics (Macro-F1, Top-3, ECE, per-species) for the active snake ID model.",
+        "operationId": "read_identification_metrics_api_v1_identify_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Read Identification Metrics Api V1 Identify Metrics Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/risk-map": {
+      "get": {
+        "tags": [
+          "Risk Mapping (Aggregated)"
+        ],
+        "summary": "Read Risk Map Geojson",
+        "description": "Serve aggregated monthly GeoJSON risk grid cells.\nSafety rule: Never exposes individual victim incident locations.",
+        "operationId": "read_risk_map_geojson_api_v1_risk_map_get",
+        "parameters": [
+          {
+            "name": "month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 12,
+              "minimum": 1,
+              "default": 7,
+              "title": "Month"
+            }
+          },
+          {
+            "name": "district",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "District"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Read Risk Map Geojson Api V1 Risk Map Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/risk-map/metrics": {
+      "get": {
+        "tags": [
+          "Risk Mapping (Aggregated)"
+        ],
+        "summary": "Read Risk Map Metrics",
+        "description": "Return time-based cross-validation model comparison and per-region error/calibration metrics.",
+        "operationId": "read_risk_map_metrics_api_v1_risk_map_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Read Risk Map Metrics Api V1 Risk Map Metrics Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/forecasts/hospitals": {
+      "get": {
+        "tags": [
+          "Demand Forecasting (Planning Aid)"
+        ],
+        "summary": "Read Hospital Demand Plan",
+        "description": "Returns per-hospital demand forecasts, safety-stock reorder suggestions,\nand expiry-aware redistribution proposals for human review.",
+        "operationId": "read_hospital_demand_plan_api_v1_forecasts_hospitals_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Read Hospital Demand Plan Api V1 Forecasts Hospitals Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/forecasts/metrics": {
+      "get": {
+        "tags": [
+          "Demand Forecasting (Planning Aid)"
+        ],
+        "summary": "Read Forecast Model Metrics",
+        "description": "Returns rolling-origin evaluation comparison (Seasonal Naive vs SARIMA vs LightGBM/HistGBM).",
+        "operationId": "read_forecast_model_metrics_api_v1_forecasts_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Read Forecast Model Metrics Api V1 Forecasts Metrics Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/assistant/query": {
+      "post": {
+        "tags": [
+          "Multilingual Guidance Assistant (Retrieval Only)"
+        ],
+        "summary": "Ask Guidance Assistant",
+        "description": "Retrieval-only multilingual guidance over static approved WHO/MoHFW content.\nNever generates free-form medical advice or antivenom dosage.",
+        "operationId": "ask_guidance_assistant_api_v1_assistant_query_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssistantQueryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Ask Guidance Assistant Api V1 Assistant Query Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/webhooks/ivr/missed-call": {
+      "post": {
+        "tags": [
+          "IVR & Missed-Call Fallback"
+        ],
+        "summary": "Twilio Missed Call Webhook",
+        "description": "Twilio-compatible form webhook accepting missed call / keypad input and replying by SMS (or TwiML when ?twiml=true).",
+        "operationId": "twilio_missed_call_webhook_api_v1_webhooks_ivr_missed_call_post",
+        "parameters": [
+          {
+            "name": "twiml",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Twiml"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_twilio_missed_call_webhook_api_v1_webhooks_ivr_missed_call_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/webhooks/ivr/missed-call-json": {
+      "post": {
+        "tags": [
+          "IVR & Missed-Call Fallback"
+        ],
+        "summary": "Missed Call Json Webhook",
+        "description": "JSON variant for testing/simulation of missed-call & IVR pincode/district fallback.",
+        "operationId": "missed_call_json_webhook_api_v1_webhooks_ivr_missed_call_json_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MissedCallJSONPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Missed Call Json Webhook Api V1 Webhooks Ivr Missed Call Json Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dpdp/incidents/{incident_id}/withdraw-consent": {
+      "post": {
+        "tags": [
+          "DPDP Privacy & Consent"
+        ],
+        "summary": "Withdraw Consent",
+        "description": "Anonymize personal identifiers on an incident upon DPDP Act consent withdrawal.",
+        "operationId": "withdraw_consent_api_v1_dpdp_incidents__incident_id__withdraw_consent_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "incident_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Incident Id"
+            }
+          },
+          {
+            "name": "X-Reporter-Token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Reporter-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Withdraw Consent Api V1 Dpdp Incidents  Incident Id  Withdraw Consent Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dpdp/audit-logs": {
+      "get": {
+        "tags": [
+          "DPDP Privacy & Consent"
+        ],
+        "summary": "List Dpdp Audit Logs",
+        "operationId": "list_dpdp_audit_logs_api_v1_dpdp_audit_logs_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response List Dpdp Audit Logs Api V1 Dpdp Audit Logs Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/community/rescuers": {
+      "get": {
+        "tags": [
+          "Community Reach & Prevention"
+        ],
+        "summary": "List Verified Rescuers",
+        "description": "Public directory listing ONLY admin-verified active snake rescuers.",
+        "operationId": "list_verified_rescuers_api_v1_community_rescuers_get",
+        "parameters": [
+          {
+            "name": "district",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "District"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RescuerDirectoryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Community Reach & Prevention"
+        ],
+        "summary": "Submit Rescuer",
+        "description": "Submit a wildlife rescuer. Only admins can publish as immediately verified; others remain pending.",
+        "operationId": "submit_rescuer_api_v1_community_rescuers_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifiedRescuerCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerifiedRescuerRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/community/rescuers/pending": {
+      "get": {
+        "tags": [
+          "Community Reach & Prevention"
+        ],
+        "summary": "List Pending Rescuers",
+        "description": "Admin-only view of rescuer entries awaiting verification.",
+        "operationId": "list_pending_rescuers_api_v1_community_rescuers_pending_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/VerifiedRescuerRead"
+                  },
+                  "type": "array",
+                  "title": "Response List Pending Rescuers Api V1 Community Rescuers Pending Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/community/rescuers/{rescuer_id}/verify": {
+      "patch": {
+        "tags": [
+          "Community Reach & Prevention"
+        ],
+        "summary": "Verify Rescuer",
+        "description": "Admin-only approval/rejection of a wildlife rescuer.",
+        "operationId": "verify_rescuer_api_v1_community_rescuers__rescuer_id__verify_patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "rescuer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Rescuer Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RescuerVerifyRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerifiedRescuerRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/community/alerts/subscribe": {
+      "post": {
+        "tags": [
+          "Community Reach & Prevention"
+        ],
+        "summary": "Subscribe Seasonal Alerts",
+        "description": "DPDP-compliant explicit opt-in for seasonal/monsoon district snakebite prevention alerts.",
+        "operationId": "subscribe_seasonal_alerts_api_v1_community_alerts_subscribe_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SeasonalAlertSubscribeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Subscribe Seasonal Alerts Api V1 Community Alerts Subscribe Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/community/alerts/unsubscribe": {
+      "post": {
+        "tags": [
+          "Community Reach & Prevention"
+        ],
+        "summary": "Unsubscribe Seasonal Alerts",
+        "description": "Instant opt-out for seasonal SMS alerts.",
+        "operationId": "unsubscribe_seasonal_alerts_api_v1_community_alerts_unsubscribe_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SeasonalAlertUnsubscribeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Unsubscribe Seasonal Alerts Api V1 Community Alerts Unsubscribe Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/community/alerts/send": {
+      "post": {
+        "tags": [
+          "Community Reach & Prevention"
+        ],
+        "summary": "Send Seasonal Alert Blast",
+        "description": "Admin-only dispatch of prevention alerts to opted-in subscribers in a high-risk district/cell.",
+        "operationId": "send_seasonal_alert_blast_api_v1_community_alerts_send_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SeasonalAlertSendRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Send Seasonal Alert Blast Api V1 Community Alerts Send Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/hospitals/onboard": {
+      "post": {
+        "tags": [
+          "Phase C Accountability & Reporting"
+        ],
+        "summary": "Staff Onboard Hospital",
+        "description": "Allow hospital staff onboarding submissions; held as 'pending' until approved by an admin.",
+        "operationId": "staff_onboard_hospital_api_v1_hospitals_onboard_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HospitalCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HospitalRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/hospitals/{hospital_id}/approve": {
+      "patch": {
+        "tags": [
+          "Phase C Accountability & Reporting"
+        ],
+        "summary": "Approve Or Flag Hospital",
+        "description": "Admin-only approval/rejection and demo-record hiding for hospital onboarding.",
+        "operationId": "approve_or_flag_hospital_api_v1_hospitals__hospital_id__approve_patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "hospital_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Hospital Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HospitalApprovalUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HospitalRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/hospitals/accountability": {
+      "get": {
+        "tags": [
+          "Phase C Accountability & Reporting"
+        ],
+        "summary": "List Hospital Accountability",
+        "description": "Admin accountability console: reliability scores, >24h stale flags, pending onboarding, and duplicate flags.",
+        "operationId": "list_hospital_accountability_api_v1_admin_hospitals_accountability_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response List Hospital Accountability Api V1 Admin Hospitals Accountability Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/stock/send-verification-prompts": {
+      "post": {
+        "tags": [
+          "Phase C Accountability & Reporting"
+        ],
+        "summary": "Trigger Stale Stock Verification Loop",
+        "description": "Scheduled/manual verification loop prompting hospitals with >24h stale stock via SMS/WhatsApp-style link.",
+        "operationId": "trigger_stale_stock_verification_loop_api_v1_admin_stock_send_verification_prompts_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Trigger Stale Stock Verification Loop Api V1 Admin Stock Send Verification Prompts Post"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/stock/confirm-link": {
+      "post": {
+        "tags": [
+          "Phase C Accountability & Reporting"
+        ],
+        "summary": "Confirm Stock Via Signed Link",
+        "description": "Confirm stock counts via signed SMS/WhatsApp verification link token.",
+        "operationId": "confirm_stock_via_signed_link_api_v1_admin_stock_confirm_link_post",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 10,
+              "title": "Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Confirm Stock Via Signed Link Api V1 Admin Stock Confirm Link Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/incidents/{incident_id}/outcome": {
+      "post": {
+        "tags": [
+          "Phase C Accountability & Reporting"
+        ],
+        "summary": "Record Anonymized Case Outcome",
+        "description": "Record anonymized case outcome (feeds demand forecasting & risk mapping without exposing victim PII).",
+        "operationId": "record_anonymized_case_outcome_api_v1_incidents__incident_id__outcome_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "incident_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Incident Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CaseOutcomeCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseOutcomeRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/outcomes/summary": {
+      "get": {
+        "tags": [
+          "Phase C Accountability & Reporting"
+        ],
+        "summary": "Get Anonymized Outcomes Summary",
+        "description": "Aggregated zero-PII clinical outcome statistics by district.",
+        "operationId": "get_anonymized_outcomes_summary_api_v1_outcomes_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Get Anonymized Outcomes Summary Api V1 Outcomes Summary Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/redistribution/propose-transfer": {
+      "post": {
+        "tags": [
+          "Phase C Accountability & Reporting"
+        ],
+        "summary": "Approve Redistribution Proposal",
+        "description": "Record a human-approved stock transfer proposal and notify donor/receiver hospital coordinators.",
+        "operationId": "approve_redistribution_proposal_api_v1_admin_redistribution_propose_transfer_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransferProposalRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Approve Redistribution Proposal Api V1 Admin Redistribution Propose Transfer Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/reports/summary.csv": {
+      "get": {
+        "tags": [
+          "Phase C Accountability & Reporting"
+        ],
+        "summary": "Export Government Summary Csv",
+        "description": "Admin-only privacy-safe CSV district summary for public health officers (zero PII).",
+        "operationId": "export_government_summary_csv_api_v1_admin_reports_summary_csv_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/reports/summary.pdf": {
+      "get": {
+        "tags": [
+          "Phase C Accountability & Reporting"
+        ],
+        "summary": "Export Government Summary Pdf",
+        "description": "Admin-only privacy-safe PDF district summary for public health officers (zero PII).",
+        "operationId": "export_government_summary_pdf_api_v1_admin_reports_summary_pdf_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AdminCreateUserRequest": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 8,
+            "title": "Password"
+          },
+          "full_name": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 2,
+            "title": "Full Name"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 32
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "preferred_language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "kn",
+              "hi"
+            ],
+            "title": "Preferred Language",
+            "default": "en"
+          },
+          "role": {
+            "$ref": "#/components/schemas/UserRole",
+            "default": "hospital_staff"
+          },
+          "hospital_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hospital Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "password",
+          "full_name"
+        ],
+        "title": "AdminCreateUserRequest"
+      },
+      "AmbulanceDispatchRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "incident_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Incident Id"
+          },
+          "hospital_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hospital Id"
+          },
+          "adapter_name": {
+            "type": "string",
+            "title": "Adapter Name"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "request_payload": {
+            "type": "object",
+            "title": "Request Payload"
+          },
+          "response_payload": {
+            "type": "object",
+            "title": "Response Payload"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "incident_id",
+          "hospital_id",
+          "adapter_name",
+          "status",
+          "request_payload",
+          "response_payload",
+          "created_at"
+        ],
+        "title": "AmbulanceDispatchRead"
+      },
+      "AssistantQueryRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Query"
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "kn",
+              "hi",
+              "ta"
+            ],
+            "title": "Lang",
+            "default": "en"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "AssistantQueryRequest"
+      },
+      "Body_identify_snake_api_v1_identify_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_identify_snake_api_v1_identify_post"
+      },
+      "Body_twilio_missed_call_webhook_api_v1_webhooks_ivr_missed_call_post": {
+        "properties": {
+          "From": {
+            "type": "string",
+            "title": "From"
+          },
+          "Digits": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Digits"
+          },
+          "district": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District"
+          },
+          "pincode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pincode"
+          }
+        },
+        "type": "object",
+        "required": [
+          "From"
+        ],
+        "title": "Body_twilio_missed_call_webhook_api_v1_webhooks_ivr_missed_call_post"
+      },
+      "CaseOutcomeCreate": {
+        "properties": {
+          "arrival_delay_minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 20000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Arrival Delay Minutes"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "recovered",
+              "referred",
+              "deceased",
+              "unknown"
+            ],
+            "title": "Outcome",
+            "default": "recovered"
+          },
+          "complications": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Complications"
+          },
+          "asv_reaction": {
+            "type": "boolean",
+            "title": "Asv Reaction",
+            "default": false
+          },
+          "vials_used": {
+            "type": "integer",
+            "maximum": 200.0,
+            "minimum": 0.0,
+            "title": "Vials Used",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "title": "CaseOutcomeCreate"
+      },
+      "CaseOutcomeRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "incident_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Incident Id"
+          },
+          "hospital_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hospital Id"
+          },
+          "district": {
+            "type": "string",
+            "title": "District"
+          },
+          "arrival_delay_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Arrival Delay Minutes"
+          },
+          "outcome": {
+            "type": "string",
+            "title": "Outcome"
+          },
+          "complications": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Complications"
+          },
+          "asv_reaction": {
+            "type": "boolean",
+            "title": "Asv Reaction"
+          },
+          "vials_used": {
+            "type": "integer",
+            "title": "Vials Used"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "incident_id",
+          "hospital_id",
+          "district",
+          "arrival_delay_minutes",
+          "outcome",
+          "complications",
+          "asv_reaction",
+          "vials_used",
+          "created_at"
+        ],
+        "title": "CaseOutcomeRead"
+      },
+      "ExpiryAlertItem": {
+        "properties": {
+          "stock_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Stock Id"
+          },
+          "hospital_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Hospital Id"
+          },
+          "hospital_name": {
+            "type": "string",
+            "title": "Hospital Name"
+          },
+          "product": {
+            "type": "string",
+            "title": "Product"
+          },
+          "batch_no": {
+            "type": "string",
+            "title": "Batch No"
+          },
+          "expiry_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Expiry Date"
+          },
+          "quantity": {
+            "type": "integer",
+            "title": "Quantity"
+          },
+          "days_until_expiry": {
+            "type": "integer",
+            "title": "Days Until Expiry"
+          },
+          "severity": {
+            "type": "string",
+            "title": "Severity"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stock_id",
+          "hospital_id",
+          "hospital_name",
+          "product",
+          "batch_no",
+          "expiry_date",
+          "quantity",
+          "days_until_expiry",
+          "severity"
+        ],
+        "title": "ExpiryAlertItem"
+      },
+      "FirstAidGuidanceResponse": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "kn",
+              "hi",
+              "ta"
+            ],
+            "title": "Language"
+          },
+          "source_standard": {
+            "type": "string",
+            "title": "Source Standard"
+          },
+          "clinical_review_status": {
+            "type": "string",
+            "title": "Clinical Review Status"
+          },
+          "last_reviewed": {
+            "type": "string",
+            "title": "Last Reviewed"
+          },
+          "medical_disclaimer": {
+            "type": "string",
+            "title": "Medical Disclaimer"
+          },
+          "emergency_helplines": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Emergency Helplines"
+          },
+          "dos": {
+            "items": {
+              "$ref": "#/components/schemas/GuidancePoint"
+            },
+            "type": "array",
+            "title": "Dos"
+          },
+          "donts": {
+            "items": {
+              "$ref": "#/components/schemas/GuidancePoint"
+            },
+            "type": "array",
+            "title": "Donts"
+          },
+          "red_flag_symptoms": {
+            "items": {
+              "$ref": "#/components/schemas/RedFlagSign"
+            },
+            "type": "array",
+            "title": "Red Flag Symptoms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "language",
+          "source_standard",
+          "clinical_review_status",
+          "last_reviewed",
+          "medical_disclaimer",
+          "emergency_helplines",
+          "dos",
+          "donts",
+          "red_flag_symptoms"
+        ],
+        "title": "FirstAidGuidanceResponse"
+      },
+      "GuidancePoint": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "priority": {
+            "type": "integer",
+            "title": "Priority"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "priority",
+          "title",
+          "detail"
+        ],
+        "title": "GuidancePoint"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HandoverCardResponse": {
+        "properties": {
+          "reference_code": {
+            "type": "string",
+            "title": "Reference Code"
+          },
+          "reported_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Reported At"
+          },
+          "victim_age_band": {
+            "type": "string",
+            "title": "Victim Age Band"
+          },
+          "reported_by_role": {
+            "type": "string",
+            "title": "Reported By Role"
+          },
+          "bite_time_minutes_ago": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bite Time Minutes Ago"
+          },
+          "severity_flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Severity Flags"
+          },
+          "chronological_symptoms": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Chronological Symptoms"
+          },
+          "assigned_hospital_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned Hospital Name"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "handover_summary_text": {
+            "type": "string",
+            "title": "Handover Summary Text"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reference_code",
+          "reported_at",
+          "victim_age_band",
+          "reported_by_role",
+          "bite_time_minutes_ago",
+          "severity_flags",
+          "chronological_symptoms",
+          "assigned_hospital_name",
+          "status",
+          "handover_summary_text",
+          "disclaimer"
+        ],
+        "title": "HandoverCardResponse"
+      },
+      "HospitalApprovalUpdate": {
+        "properties": {
+          "approval_status": {
+            "type": "string",
+            "pattern": "^(approved|pending|rejected)$",
+            "title": "Approval Status"
+          },
+          "is_demo_record": {
+            "type": "boolean",
+            "title": "Is Demo Record",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "approval_status"
+        ],
+        "title": "HospitalApprovalUpdate"
+      },
+      "HospitalCreate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 2,
+            "title": "Name"
+          },
+          "district": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "District"
+          },
+          "state": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "State",
+            "default": "Karnataka"
+          },
+          "address": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 4,
+            "title": "Address"
+          },
+          "latitude": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Longitude"
+          },
+          "services": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Services"
+          },
+          "is_24x7": {
+            "type": "boolean",
+            "title": "Is 24X7",
+            "default": true
+          },
+          "phone_primary": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 3,
+            "title": "Phone Primary"
+          },
+          "phone_emergency": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 3,
+            "title": "Phone Emergency"
+          },
+          "sms_alert_number": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 32
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sms Alert Number"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "district",
+          "address",
+          "latitude",
+          "longitude",
+          "phone_primary",
+          "phone_emergency"
+        ],
+        "title": "HospitalCreate"
+      },
+      "HospitalRead": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 2,
+            "title": "Name"
+          },
+          "district": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "District"
+          },
+          "state": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "State",
+            "default": "Karnataka"
+          },
+          "address": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 4,
+            "title": "Address"
+          },
+          "latitude": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Longitude"
+          },
+          "services": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Services"
+          },
+          "is_24x7": {
+            "type": "boolean",
+            "title": "Is 24X7",
+            "default": true
+          },
+          "phone_primary": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 3,
+            "title": "Phone Primary"
+          },
+          "phone_emergency": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 3,
+            "title": "Phone Emergency"
+          },
+          "sms_alert_number": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 32
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sms Alert Number"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "last_confirmed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Confirmed At"
+          },
+          "icu_beds_available": {
+            "type": "integer",
+            "title": "Icu Beds Available",
+            "default": 0
+          },
+          "ventilators_available": {
+            "type": "integer",
+            "title": "Ventilators Available",
+            "default": 0
+          },
+          "blood_bank_ready": {
+            "type": "boolean",
+            "title": "Blood Bank Ready",
+            "default": false
+          },
+          "physician_on_duty": {
+            "type": "boolean",
+            "title": "Physician On Duty",
+            "default": true
+          },
+          "readiness_updated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Readiness Updated At"
+          },
+          "approval_status": {
+            "type": "string",
+            "title": "Approval Status",
+            "default": "approved"
+          },
+          "is_demo_record": {
+            "type": "boolean",
+            "title": "Is Demo Record",
+            "default": false
+          },
+          "reliability_score": {
+            "type": "number",
+            "title": "Reliability Score",
+            "default": 1.0
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "district",
+          "address",
+          "latitude",
+          "longitude",
+          "phone_primary",
+          "phone_emergency",
+          "id",
+          "last_confirmed_at",
+          "is_active",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "HospitalRead"
+      },
+      "HospitalReadinessUpdate": {
+        "properties": {
+          "icu_beds_available": {
+            "type": "integer",
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Icu Beds Available"
+          },
+          "ventilators_available": {
+            "type": "integer",
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Ventilators Available"
+          },
+          "blood_bank_ready": {
+            "type": "boolean",
+            "title": "Blood Bank Ready",
+            "default": false
+          },
+          "physician_on_duty": {
+            "type": "boolean",
+            "title": "Physician On Duty",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "icu_beds_available",
+          "ventilators_available"
+        ],
+        "title": "HospitalReadinessUpdate"
+      },
+      "HospitalStockDashboard": {
+        "properties": {
+          "hospital_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Hospital Id"
+          },
+          "hospital_name": {
+            "type": "string",
+            "title": "Hospital Name"
+          },
+          "freshness_threshold_hours": {
+            "type": "integer",
+            "title": "Freshness Threshold Hours"
+          },
+          "expiry_alert_days": {
+            "type": "integer",
+            "title": "Expiry Alert Days"
+          },
+          "total_valid_vials": {
+            "type": "integer",
+            "title": "Total Valid Vials"
+          },
+          "fresh_valid_vials": {
+            "type": "integer",
+            "title": "Fresh Valid Vials"
+          },
+          "antivenom_status": {
+            "type": "string",
+            "title": "Antivenom Status"
+          },
+          "is_stock_stale": {
+            "type": "boolean",
+            "title": "Is Stock Stale"
+          },
+          "last_verified_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Verified At"
+          },
+          "batches": {
+            "items": {
+              "$ref": "#/components/schemas/StockRead"
+            },
+            "type": "array",
+            "title": "Batches"
+          },
+          "expiry_alerts": {
+            "items": {
+              "$ref": "#/components/schemas/ExpiryAlertItem"
+            },
+            "type": "array",
+            "title": "Expiry Alerts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hospital_id",
+          "hospital_name",
+          "freshness_threshold_hours",
+          "expiry_alert_days",
+          "total_valid_vials",
+          "fresh_valid_vials",
+          "antivenom_status",
+          "is_stock_stale",
+          "last_verified_at",
+          "batches",
+          "expiry_alerts"
+        ],
+        "title": "HospitalStockDashboard"
+      },
+      "HospitalUpdate": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "district": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "services": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Services"
+          },
+          "is_24x7": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is 24X7"
+          },
+          "phone_primary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone Primary"
+          },
+          "phone_emergency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone Emergency"
+          },
+          "sms_alert_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sms Alert Number"
+          },
+          "is_active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Active"
+          }
+        },
+        "type": "object",
+        "title": "HospitalUpdate"
+      },
+      "IncidentCreate": {
+        "properties": {
+          "latitude": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Longitude"
+          },
+          "location_source": {
+            "type": "string",
+            "enum": [
+              "gps",
+              "manual",
+              "district_fallback"
+            ],
+            "title": "Location Source",
+            "default": "gps"
+          },
+          "location_label": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Label"
+          },
+          "victim_age_band": {
+            "type": "string",
+            "enum": [
+              "0-5",
+              "6-12",
+              "13-17",
+              "18-40",
+              "41-60",
+              "60+",
+              "unknown"
+            ],
+            "title": "Victim Age Band",
+            "default": "unknown"
+          },
+          "reported_by_role": {
+            "type": "string",
+            "enum": [
+              "citizen",
+              "asha_worker",
+              "bystander",
+              "hospital_staff"
+            ],
+            "title": "Reported By Role",
+            "default": "citizen"
+          },
+          "symptoms": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Symptoms"
+          },
+          "symptom_timeline": {
+            "items": {
+              "$ref": "#/components/schemas/SymptomTimelineEntry"
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Symptom Timeline"
+          },
+          "bite_time_minutes_ago": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10080.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bite Time Minutes Ago"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "callback_phone": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 32
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Callback Phone"
+          },
+          "assigned_hospital_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned Hospital Id"
+          },
+          "send_pre_alert": {
+            "type": "boolean",
+            "title": "Send Pre Alert",
+            "default": true
+          },
+          "consent_given": {
+            "type": "boolean",
+            "title": "Consent Given",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "latitude",
+          "longitude"
+        ],
+        "title": "IncidentCreate"
+      },
+      "IncidentCreatedResponse": {
+        "properties": {
+          "incident": {
+            "$ref": "#/components/schemas/IncidentRead"
+          },
+          "reporter_token": {
+            "type": "string",
+            "title": "Reporter Token"
+          },
+          "pre_alert_delivered": {
+            "type": "boolean",
+            "title": "Pre Alert Delivered"
+          },
+          "pre_alert_provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pre Alert Provider"
+          },
+          "sms_fallback_payload": {
+            "type": "string",
+            "title": "Sms Fallback Payload"
+          },
+          "eta_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eta Minutes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "incident",
+          "reporter_token",
+          "pre_alert_delivered",
+          "sms_fallback_payload"
+        ],
+        "title": "IncidentCreatedResponse"
+      },
+      "IncidentEventRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "event_type": {
+            "type": "string",
+            "title": "Event Type"
+          },
+          "old_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Old Status"
+          },
+          "new_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "New Status"
+          },
+          "actor_user_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actor User Id"
+          },
+          "details": {
+            "type": "object",
+            "title": "Details"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "event_type",
+          "old_status",
+          "new_status",
+          "actor_user_id",
+          "details",
+          "created_at"
+        ],
+        "title": "IncidentEventRead"
+      },
+      "IncidentPreAlertRequest": {
+        "properties": {
+          "hospital_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hospital Id"
+          },
+          "message_override": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 320
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message Override"
+          }
+        },
+        "type": "object",
+        "title": "IncidentPreAlertRequest"
+      },
+      "IncidentRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "reference_code": {
+            "type": "string",
+            "title": "Reference Code"
+          },
+          "assigned_hospital_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned Hospital Id"
+          },
+          "assigned_hospital_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned Hospital Name"
+          },
+          "reported_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Reported At"
+          },
+          "latitude": {
+            "type": "number",
+            "title": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "title": "Longitude"
+          },
+          "location_source": {
+            "type": "string",
+            "title": "Location Source"
+          },
+          "location_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Label"
+          },
+          "victim_age_band": {
+            "type": "string",
+            "title": "Victim Age Band"
+          },
+          "reported_by_role": {
+            "type": "string",
+            "title": "Reported By Role",
+            "default": "citizen"
+          },
+          "symptoms": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Symptoms"
+          },
+          "symptom_timeline": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Symptom Timeline"
+          },
+          "severity_flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Severity Flags"
+          },
+          "bite_time_minutes_ago": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bite Time Minutes Ago"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "callback_phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Callback Phone"
+          },
+          "consent_given": {
+            "type": "boolean",
+            "title": "Consent Given",
+            "default": true
+          },
+          "consent_timestamp": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Consent Timestamp"
+          },
+          "retention_expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retention Expires At"
+          },
+          "status": {
+            "$ref": "#/components/schemas/IncidentStatus"
+          },
+          "pre_alert_sent_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pre Alert Sent At"
+          },
+          "sms_fallback_payload": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sms Fallback Payload"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/IncidentEventRead"
+            },
+            "type": "array",
+            "title": "Events"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "reference_code",
+          "assigned_hospital_id",
+          "reported_at",
+          "latitude",
+          "longitude",
+          "location_source",
+          "location_label",
+          "victim_age_band",
+          "symptoms",
+          "bite_time_minutes_ago",
+          "notes",
+          "callback_phone",
+          "status",
+          "pre_alert_sent_at",
+          "sms_fallback_payload",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "IncidentRead",
+        "description": "Detailed incident view \u2014 ONLY returned to the owning reporter, assigned hospital staff, or admin."
+      },
+      "IncidentStatus": {
+        "type": "string",
+        "enum": [
+          "reported",
+          "hospital_notified",
+          "en_route",
+          "arrived",
+          "admitted",
+          "resolved",
+          "cancelled"
+        ],
+        "title": "IncidentStatus"
+      },
+      "IncidentStatusUpdate": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/IncidentStatus"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "IncidentStatusUpdate"
+      },
+      "LoginRequest": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "LoginRequest"
+      },
+      "MissedCallJSONPayload": {
+        "properties": {
+          "From": {
+            "type": "string",
+            "title": "From"
+          },
+          "Digits": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Digits"
+          },
+          "district": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District"
+          },
+          "pincode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pincode"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          }
+        },
+        "type": "object",
+        "required": [
+          "From"
+        ],
+        "title": "MissedCallJSONPayload"
+      },
+      "NearbyHospitalsResponse": {
+        "properties": {
+          "query_latitude": {
+            "type": "number",
+            "title": "Query Latitude"
+          },
+          "query_longitude": {
+            "type": "number",
+            "title": "Query Longitude"
+          },
+          "radius_km": {
+            "type": "number",
+            "title": "Radius Km"
+          },
+          "freshness_threshold_hours": {
+            "type": "integer",
+            "title": "Freshness Threshold Hours"
+          },
+          "total_found": {
+            "type": "integer",
+            "title": "Total Found"
+          },
+          "hospitals": {
+            "items": {
+              "$ref": "#/components/schemas/RankedHospitalRead"
+            },
+            "type": "array",
+            "title": "Hospitals"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query_latitude",
+          "query_longitude",
+          "radius_km",
+          "freshness_threshold_hours",
+          "total_found",
+          "hospitals"
+        ],
+        "title": "NearbyHospitalsResponse"
+      },
+      "RankedHospitalRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "district": {
+            "type": "string",
+            "title": "District"
+          },
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "latitude": {
+            "type": "number",
+            "title": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "title": "Longitude"
+          },
+          "services": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Services"
+          },
+          "is_24x7": {
+            "type": "boolean",
+            "title": "Is 24X7"
+          },
+          "phone_primary": {
+            "type": "string",
+            "title": "Phone Primary"
+          },
+          "phone_emergency": {
+            "type": "string",
+            "title": "Phone Emergency"
+          },
+          "last_confirmed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Confirmed At"
+          },
+          "icu_beds_available": {
+            "type": "integer",
+            "title": "Icu Beds Available",
+            "default": 0
+          },
+          "ventilators_available": {
+            "type": "integer",
+            "title": "Ventilators Available",
+            "default": 0
+          },
+          "blood_bank_ready": {
+            "type": "boolean",
+            "title": "Blood Bank Ready",
+            "default": false
+          },
+          "physician_on_duty": {
+            "type": "boolean",
+            "title": "Physician On Duty",
+            "default": true
+          },
+          "readiness_updated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Readiness Updated At"
+          },
+          "distance_km": {
+            "type": "number",
+            "title": "Distance Km"
+          },
+          "eta_minutes": {
+            "type": "integer",
+            "title": "Eta Minutes"
+          },
+          "routing_source": {
+            "type": "string",
+            "enum": [
+              "osrm",
+              "haversine_estimate"
+            ],
+            "title": "Routing Source"
+          },
+          "antivenom_status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "stale",
+              "unknown",
+              "out_of_stock"
+            ],
+            "title": "Antivenom Status"
+          },
+          "available_vials": {
+            "type": "integer",
+            "title": "Available Vials"
+          },
+          "is_stock_stale": {
+            "type": "boolean",
+            "title": "Is Stock Stale"
+          },
+          "stock_verified_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stock Verified At"
+          },
+          "stock_freshness_hours_threshold": {
+            "type": "integer",
+            "title": "Stock Freshness Hours Threshold"
+          },
+          "stock_freshness_label": {
+            "type": "string",
+            "title": "Stock Freshness Label"
+          },
+          "has_expiring_soon_batches": {
+            "type": "boolean",
+            "title": "Has Expiring Soon Batches"
+          },
+          "suitability_score": {
+            "type": "number",
+            "title": "Suitability Score"
+          },
+          "score_breakdown": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Score Breakdown"
+          },
+          "suitability_tier": {
+            "type": "string",
+            "enum": [
+              "recommended",
+              "suitable_verify_stock",
+              "call_ahead",
+              "limited"
+            ],
+            "title": "Suitability Tier"
+          },
+          "ranking_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ranking Reasons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "district",
+          "state",
+          "address",
+          "latitude",
+          "longitude",
+          "services",
+          "is_24x7",
+          "phone_primary",
+          "phone_emergency",
+          "last_confirmed_at",
+          "distance_km",
+          "eta_minutes",
+          "routing_source",
+          "antivenom_status",
+          "available_vials",
+          "is_stock_stale",
+          "stock_verified_at",
+          "stock_freshness_hours_threshold",
+          "stock_freshness_label",
+          "has_expiring_soon_batches",
+          "suitability_score",
+          "suitability_tier",
+          "ranking_reasons"
+        ],
+        "title": "RankedHospitalRead"
+      },
+      "RedFlagSign": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "title": "RedFlagSign"
+      },
+      "RescuerDirectoryResponse": {
+        "properties": {
+          "hospital_first_notice": {
+            "type": "string",
+            "title": "Hospital First Notice"
+          },
+          "total_verified": {
+            "type": "integer",
+            "title": "Total Verified"
+          },
+          "rescuers": {
+            "items": {
+              "$ref": "#/components/schemas/VerifiedRescuerRead"
+            },
+            "type": "array",
+            "title": "Rescuers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hospital_first_notice",
+          "total_verified",
+          "rescuers"
+        ],
+        "title": "RescuerDirectoryResponse"
+      },
+      "RescuerVerifyRequest": {
+        "properties": {
+          "is_verified": {
+            "type": "boolean",
+            "title": "Is Verified",
+            "default": true
+          }
+        },
+        "type": "object",
+        "title": "RescuerVerifyRequest"
+      },
+      "SeasonalAlertSendRequest": {
+        "properties": {
+          "district": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 2,
+            "title": "District"
+          },
+          "cell_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cell Id"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 320,
+            "minLength": 10,
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "district",
+          "message"
+        ],
+        "title": "SeasonalAlertSendRequest"
+      },
+      "SeasonalAlertSubscribeRequest": {
+        "properties": {
+          "phone": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 8,
+            "title": "Phone"
+          },
+          "district": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 2,
+            "title": "District"
+          },
+          "cell_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cell Id"
+          },
+          "preferred_language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "kn",
+              "hi",
+              "ta"
+            ],
+            "title": "Preferred Language",
+            "default": "en"
+          },
+          "consent_given": {
+            "type": "boolean",
+            "title": "Consent Given",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "phone",
+          "district"
+        ],
+        "title": "SeasonalAlertSubscribeRequest"
+      },
+      "SeasonalAlertUnsubscribeRequest": {
+        "properties": {
+          "phone": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 8,
+            "title": "Phone"
+          }
+        },
+        "type": "object",
+        "required": [
+          "phone"
+        ],
+        "title": "SeasonalAlertUnsubscribeRequest"
+      },
+      "SnakeIdentifyResponse": {
+        "properties": {
+          "safety_banner": {
+            "type": "string",
+            "title": "Safety Banner"
+          },
+          "treatment_disclaimer": {
+            "type": "string",
+            "title": "Treatment Disclaimer"
+          },
+          "outcome_status": {
+            "type": "string",
+            "enum": [
+              "confident_top3",
+              "uncertain / unknown"
+            ],
+            "title": "Outcome Status"
+          },
+          "is_uncertain": {
+            "type": "boolean",
+            "title": "Is Uncertain"
+          },
+          "abstain_threshold": {
+            "type": "number",
+            "title": "Abstain Threshold"
+          },
+          "temperature_used": {
+            "type": "number",
+            "title": "Temperature Used"
+          },
+          "top_predictions": {
+            "items": {
+              "$ref": "#/components/schemas/SpeciesPredictionItem"
+            },
+            "type": "array",
+            "title": "Top Predictions"
+          },
+          "venomous_probability": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Venomous Probability"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "inference_backend": {
+            "type": "string",
+            "title": "Inference Backend"
+          },
+          "trained_on_synthetic_data": {
+            "type": "boolean",
+            "title": "Trained On Synthetic Data",
+            "default": false
+          },
+          "clinical_symptom_notice": {
+            "type": "string",
+            "title": "Clinical Symptom Notice",
+            "default": "Doctors treat clinical symptoms, not just photo matches. Never delay hospital travel to take a photo."
+          },
+          "lookalike_warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Lookalike Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "safety_banner",
+          "treatment_disclaimer",
+          "outcome_status",
+          "is_uncertain",
+          "abstain_threshold",
+          "temperature_used",
+          "top_predictions",
+          "model_version",
+          "inference_backend"
+        ],
+        "title": "SnakeIdentifyResponse"
+      },
+      "SpeciesPredictionItem": {
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "title": "Rank"
+          },
+          "species_id": {
+            "type": "string",
+            "title": "Species Id"
+          },
+          "scientific_name": {
+            "type": "string",
+            "title": "Scientific Name"
+          },
+          "common_name": {
+            "type": "string",
+            "title": "Common Name"
+          },
+          "venom_status": {
+            "type": "string",
+            "title": "Venom Status"
+          },
+          "is_big_four": {
+            "type": "boolean",
+            "title": "Is Big Four"
+          },
+          "calibrated_confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Calibrated Confidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rank",
+          "species_id",
+          "scientific_name",
+          "common_name",
+          "venom_status",
+          "is_big_four",
+          "calibrated_confidence"
+        ],
+        "title": "SpeciesPredictionItem"
+      },
+      "StockCreate": {
+        "properties": {
+          "product": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 2,
+            "title": "Product"
+          },
+          "batch_no": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Batch No"
+          },
+          "expiry_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Expiry Date"
+          },
+          "quantity": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Quantity"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "verify_now": {
+            "type": "boolean",
+            "title": "Verify Now",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "product",
+          "batch_no",
+          "expiry_date",
+          "quantity"
+        ],
+        "title": "StockCreate"
+      },
+      "StockRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "hospital_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Hospital Id"
+          },
+          "product": {
+            "type": "string",
+            "title": "Product"
+          },
+          "batch_no": {
+            "type": "string",
+            "title": "Batch No"
+          },
+          "expiry_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Expiry Date"
+          },
+          "quantity": {
+            "type": "integer",
+            "title": "Quantity"
+          },
+          "verified_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified At"
+          },
+          "verified_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified By"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "is_expired": {
+            "type": "boolean",
+            "title": "Is Expired"
+          },
+          "is_expiring_soon": {
+            "type": "boolean",
+            "title": "Is Expiring Soon"
+          },
+          "is_stale": {
+            "type": "boolean",
+            "title": "Is Stale"
+          },
+          "days_until_expiry": {
+            "type": "integer",
+            "title": "Days Until Expiry"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "hospital_id",
+          "product",
+          "batch_no",
+          "expiry_date",
+          "quantity",
+          "verified_at",
+          "verified_by",
+          "notes",
+          "is_expired",
+          "is_expiring_soon",
+          "is_stale",
+          "days_until_expiry",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "StockRead"
+      },
+      "StockUpdate": {
+        "properties": {
+          "product": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product"
+          },
+          "batch_no": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batch No"
+          },
+          "expiry_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiry Date"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quantity"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "verify_now": {
+            "type": "boolean",
+            "title": "Verify Now",
+            "default": true
+          }
+        },
+        "type": "object",
+        "title": "StockUpdate"
+      },
+      "SymptomTimelineEntry": {
+        "properties": {
+          "symptom": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Symptom"
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Recorded At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "symptom",
+          "recorded_at"
+        ],
+        "title": "SymptomTimelineEntry"
+      },
+      "TokenResponse": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token"
+          },
+          "token_type": {
+            "type": "string",
+            "title": "Token Type",
+            "default": "bearer"
+          },
+          "expires_in_minutes": {
+            "type": "integer",
+            "title": "Expires In Minutes"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserRead"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "expires_in_minutes",
+          "user"
+        ],
+        "title": "TokenResponse"
+      },
+      "TransferProposalRequest": {
+        "properties": {
+          "from_hospital_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "From Hospital Id"
+          },
+          "to_hospital_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "To Hospital Id"
+          },
+          "suggested_vials": {
+            "type": "integer",
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "title": "Suggested Vials"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 4,
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "from_hospital_id",
+          "to_hospital_id",
+          "suggested_vials",
+          "reason"
+        ],
+        "title": "TransferProposalRequest"
+      },
+      "UserRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "full_name": {
+            "type": "string",
+            "title": "Full Name"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "role": {
+            "$ref": "#/components/schemas/UserRole"
+          },
+          "hospital_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hospital Id"
+          },
+          "preferred_language": {
+            "type": "string",
+            "title": "Preferred Language"
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "email",
+          "full_name",
+          "phone",
+          "role",
+          "hospital_id",
+          "preferred_language",
+          "is_active",
+          "created_at"
+        ],
+        "title": "UserRead"
+      },
+      "UserRegisterRequest": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 8,
+            "title": "Password"
+          },
+          "full_name": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 2,
+            "title": "Full Name"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 32
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "preferred_language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "kn",
+              "hi"
+            ],
+            "title": "Preferred Language",
+            "default": "en"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "password",
+          "full_name"
+        ],
+        "title": "UserRegisterRequest"
+      },
+      "UserRole": {
+        "type": "string",
+        "enum": [
+          "citizen",
+          "hospital_staff",
+          "admin"
+        ],
+        "title": "UserRole"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VerifiedRescuerCreate": {
+        "properties": {
+          "full_name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Full Name"
+          },
+          "district": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 2,
+            "title": "District"
+          },
+          "state": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "State",
+            "default": "Karnataka"
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 8,
+            "title": "Phone"
+          },
+          "organization": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Organization",
+            "default": "Forest Department / Authorized Wildlife Rescuer"
+          },
+          "authorization_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Authorization Id"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 400
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "verify_immediately": {
+            "type": "boolean",
+            "title": "Verify Immediately",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "full_name",
+          "district",
+          "phone"
+        ],
+        "title": "VerifiedRescuerCreate"
+      },
+      "VerifiedRescuerRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "full_name": {
+            "type": "string",
+            "title": "Full Name"
+          },
+          "district": {
+            "type": "string",
+            "title": "District"
+          },
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "phone": {
+            "type": "string",
+            "title": "Phone"
+          },
+          "organization": {
+            "type": "string",
+            "title": "Organization"
+          },
+          "authorization_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Authorization Id"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "is_verified": {
+            "type": "boolean",
+            "title": "Is Verified"
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "full_name",
+          "district",
+          "state",
+          "phone",
+          "organization",
+          "authorization_id",
+          "notes",
+          "is_verified",
+          "is_active",
+          "created_at"
+        ],
+        "title": "VerifiedRescuerRead"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "version": "1.0.0",
+  "source_standard": "WHO SEARO Guidelines for the Management of Snakebites & Indian MoHFW Standard Treatment Guidelines",
+  "retrieval_only_policy": "Static clinician-reviewed passages only. Zero LLM generation.",
+  "fallback_emergency_message": {
+    "en": "Approved guidance for this specific question is unavailable or uncertain. Do not wait—call 108 or go to the nearest hospital immediately for clinical evaluation.",
+    "kn": "ಈ ನಿರ್ದಿಷ್ಟ ಪ್ರಶ್ನೆಗೆ ಅಂಗೀಕೃತ ಮಾಹಿತಿ ಲಭ್ಯವಿಲ್ಲ ಅಥವಾ ಖಚಿತವಾಗಿಲ್ಲ. ಕಾಯಬೇಡಿ—ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ ಅಥವಾ ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಿ.",
+    "hi": "इस विशिष्ट प्रश्न के लिए स्वीकृत मार्गदर्शन उपलब्ध नहीं है या अनिश्चित है। इंतजार न करें—तुरंत 108 पर कॉल करें या नजदीकी अस्पताल जाएं।",
+    "ta": "இந்தக் கேள்விக்கு அங்கீகரிக்கப்பட்ட வழிகாட்டல் கிடைக்கவில்லை. காத்திருக்க வேண்டாம்—உடனடியாக 108 அழைக்கவும் அல்லது அருகிலுள்ள மருத்துவமனைக்குச் செல்லவும்."
+  },
+  "dosage_refusal_message": {
+    "en": "SnakeSense never prescribes antivenom or provides dosage instructions. Anti-snake venom (ASV) can only be prescribed and administered by a doctor in a hospital. Go to the nearest hospital now.",
+    "kn": "SnakeSense ಎಂದಿಗೂ ಪ್ರತಿವಿಷ ಅಥವಾ ಡೋಸೇಜ್ ಸೂಚನೆಗಳನ್ನು ನೀಡುವುದಿಲ್ಲ. ಆಸ್ಪತ್ರೆಯ ವೈದ್ಯರು ಮಾತ್ರ ಪ್ರತಿವಿಷ ನೀಡಬಹುದು. ತಕ್ಷಣ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಿ.",
+    "hi": "SnakeSense कभी भी एंटीवेनम या खुराक के निर्देश नहीं देता। एंटी-स्नेक वेनम (ASV) केवल अस्पताल में डॉक्टर द्वारा ही दिया जा सकता है। तुरंत अस्पताल जाएं।",
+    "ta": "SnakeSense ஒருபோதும் நச்சுமுறிவு மருந்தையோ அளவையோ பரிந்துரைக்காது. மருத்துவமனையில் மருத்துவர் மட்டுமே ASV வழங்க முடியும். உடனே மருத்துவமனைக்குச் செல்லவும்."
+  },
+  "entries": [
+    {
+      "id": "faq_tourniquet",
+      "keywords": ["tourniquet", "tie", "rope", "cloth", "tight", "band", "ಹಗ್ಗ", "ಕಟ್ಟು", "रस्सी", "बांधना", "கயிறு", "கட்டு"],
+      "question": {
+        "en": "Should I tie a tight rope or tourniquet above the snakebite?",
+        "kn": "ಕಚ್ಚಿದ ಜಾಗದ ಮೇಲ್ಭಾಗದಲ್ಲಿ ಹಗ್ಗ ಅಥವಾ ಬಿಗಿಯಾದ ಬಟ್ಟೆ ಕಟ್ಟಬಹುದೇ?",
+        "hi": "क्या काटने की जगह के ऊपर रस्सी या कसकर पट्टी बांधनी चाहिए?",
+        "ta": "பாம்பு கடித்த இடத்திற்கு மேலே இறுக்கமாகக் கயிறு அல்லது கட்டு போடலாமா?"
+      },
+      "answer": {
+        "en": "NO. Do NOT tie a tight tourniquet, rope, or band. Tight tourniquets block blood flow, cause severe tissue death (gangrene) and limb loss, and cause dangerous venom shock when released. Instead, keep the limb still with a gentle splint.",
+        "kn": "ಬೇಡ. ಬಿಗಿಯಾದ ಹಗ್ಗ ಅಥವಾ ಟೂರ್ನಿಕೆಟ್ ಕಟ್ಟಬೇಡಿ. ಇದು ರಕ್ತ ಸಂಚಾರವನ್ನು ನಿಲ್ಲಿಸಿ ಅಂಗಾಂಶ ಹಾನಿ (ಗ್ಯಾಂಗ್ರೀನ್) ಉಂಟುಮಾಡುತ್ತದೆ. ಬದಲಾಗಿ ಕೈ ಅಥವಾ ಕಾಲನ್ನು ಸ್ಪ್ಲಿಂಟ್‌ನಿಂದ ಅಲುಗಾಡದಂತೆ ಇರಿಸಿ.",
+        "hi": "नहीं। कसकर रस्सी या टूर्निकेट न बांधें। इससे रक्त प्रवाह रुकता है और अंग खराब (गैंग्रीन) हो सकता है। इसके बजाय अंग को खपच्ची (स्प्लिंट) से स्थिर रखें।",
+        "ta": "வேண்டாம். இறுக்கமாகக் கயிறு அல்லது கட்டு போடாதீர்கள். இது இரத்த ஓட்டத்தைத் தடுத்து திசு அழுகல் (கேங்க்ரீன்) ஏற்படுத்தும். அதற்குப் பதிலாகச் சிம்பினால் உறுப்பை அசையாமல் வைக்கவும்."
+      }
+    },
+    {
+      "id": "faq_cut_suck",
+      "keywords": ["cut", "blade", "suck", "mouth", "bleed", "wash", "herbal", "ice", "ಕತ್ತರಿಸು", "ಹೀರು", "काटना", "चूसना", "बर्फ", "வெட்டு", "உறிஞ்சு"],
+      "question": {
+        "en": "Should I cut the wound, suck out the venom, or apply ice or herbal paste?",
+        "kn": "ಗಾಯವನ್ನು ಕತ್ತರಿಸಬಹುದೇ, ವಿಷ ಹೀರಬಹುದೇ ಅಥವಾ ಮಂಜುಗಡ್ಡೆ/ಗಿಡಮೂಲಿಕೆ ಹಚ್ಚಬಹುದೇ?",
+        "hi": "क्या घाव को काटना, मुंह से ज़हर चूसना या बर्फ/जड़ी-बूटी लगाना चाहिए?",
+        "ta": "காயத்தை வெட்டவோ, வாயால் விஷம் உறிஞ்சவோ, பனிக்கட்டி/மூலிகை பூசவோலாமா?"
+      },
+      "answer": {
+        "en": "NO. Do NOT cut, burn, or suck the bite wound, and do NOT apply ice, heat, electric shock, herbal pastes, or snake stones. Cutting increases bleeding and infection, sucking does not remove venom, and unproven remedies waste critical hospital transport time.",
+        "kn": "ಬೇಡ. ಗಾಯವನ್ನು ಕತ್ತರಿಸಬೇಡಿ, ಸುಡಬೇಡಿ ಅಥವಾ ಬಾಯಿಯಿಂದ ಹೀರಬೇಡಿ; ಮಂಜುಗಡ್ಡೆ, ಗಿಡಮೂಲಿಕೆ ಅಥವಾ ನಾಗರಕಲ್ಲು ಬಳಸಬೇಡಿ. ಇವು ಅಪಾಯವನ್ನು ಹೆಚ್ಚಿಸಿ ಆಸ್ಪತ್ರೆ ತಲುಪುವ ಸಮಯವನ್ನು ವ್ಯರ್ಥಮಾಡುತ್ತವೆ.",
+        "hi": "नहीं। घाव को काटें, जलाएं या मुंह से न चूसें, और बर्फ, जड़ी-बूटी या सांप का पत्थर न लगाएं। इससे संक्रमण और रक्तस्राव बढ़ता है तथा अस्पताल पहुंचने का कीमती समय बर्बाद होता है।",
+        "ta": "வேண்டாம். காயத்தை வெட்டவோ, சுடவோ, உறிஞ்சவோ வேண்டாம்; பனிக்கட்டி, மூலிகைப் பற்று, விஷக்கல் பயன்படுத்த வேண்டாம். இவை தொற்றையும் ஆபத்தையும் அதிகரித்து மருத்துவமனை நேரத்தை வீணடிக்கும்."
+      }
+    },
+    {
+      "id": "faq_immobilize_transport",
+      "keywords": ["first aid", "what to do", "splint", "walk", "move", "transport", "rings", "ambulance", "ಪ್ರಥಮ ಚಿಕಿತ್ಸೆ", "ನಡೆಯುವುದು", "प्राथमिक उपचार", "चलना", "एम्बुलेंस", "முதலுதவி", "நடக்க"],
+      "question": {
+        "en": "What should I do immediately while taking the person to the hospital?",
+        "kn": "ರೋಗಿಯನ್ನು ಆಸ್ಪತ್ರೆಗೆ ಕರೆದೊಯ್ಯುವಾಗ ತಕ್ಷಣ ಏನು ಮಾಡಬೇಕು?",
+        "hi": "अस्पताल ले जाते समय तुरंत क्या करना चाहिए?",
+        "ta": "மருத்துவமனைக்கு அழைத்துச் செல்லும்போது உடனடியாக என்ன செய்ய வேண்டும்?"
+      },
+      "answer": {
+        "en": "1) Keep the person calm and completely still. 2) Immobilize the bitten limb with a splint or sling at or slightly below heart level. 3) Remove rings, bangles, watches, anklets, and tight clothing before swelling starts. 4) Transport immediately by vehicle or 108 ambulance—do NOT let them walk or run.",
+        "kn": "1) ವ್ಯಕ್ತಿಯನ್ನು ಶಾಂತವಾಗಿ ಮತ್ತು ಚಲಿಸದಂತೆ ಇರಿಸಿ. 2) ಕಚ್ಚಿದ ಅಂಗವನ್ನು ಸ್ಪ್ಲಿಂಟ್ ಸಹಾಯದಿಂದ ಸ್ಥಿರವಾಗಿಡಿ. 3) ಉಂಗುರ, ಬಳೆ, ಗಡಿಯಾರ ಮತ್ತು ಬಿಗಿಯಾದ ಬಟ್ಟೆ ತೆಗೆಯಿರಿ. 4) ವಾಹನ ಅಥವಾ 108 ಆಂಬ್ಯುಲೆನ್ಸ್ ಮೂಲಕ ತಕ್ಷಣ ಆಸ್ಪತ್ರೆಗೆ ಕರೆದೊಯ್ಯಿರಿ—ನಡೆಯಲು ಬಿಡಬೇಡಿ.",
+        "hi": "1) पीड़ित को शांत और स्थिर रखें। 2) काटे गए अंग को स्प्लिंट से स्थिर करें। 3) अंगूठी, चूड़ी, घड़ी और तंग कपड़े उतार दें। 4) वाहन या 108 एम्बुलेंस से तुरंत अस्पताल ले जाएं—पैदल न चलने दें।",
+        "ta": "1) பாதிக்கப்பட்டவரை அமைதியாக அசையாமல் வைக்கவும். 2) கடிபட்ட உறுப்பை சிம்பினால் நிலைநிறுத்தவும். 3) மோதிரம், வளையல், கடிகாரம், இறுக்கமான உடைகளை அகற்றவும். 4) வாகனம் அல்லது 108 ஆம்புலன்ஸில் உடனே மருத்துவமனைக்கு அழைத்துச் செல்லவும்—நடக்க விடாதீர்கள்."
+      }
+    },
+    {
+      "id": "faq_red_flags",
+      "keywords": ["symptom", "eyelid", "ptosis", "breathing", "bleeding", "swelling", "danger", "ಲಕ್ಷಣ", "ಉಸಿರಾಟ", "रक्तस्राव", "सांस", "लक्षण", "அறிகுறி", "மூச்சு"],
+      "question": {
+        "en": "Which warning signs must we report immediately at the hospital?",
+        "kn": "ಆಸ್ಪತ್ರೆಯಲ್ಲಿ ತಕ್ಷಣ ತಿಳಿಸಬೇಕಾದ ಅಪಾಯದ ಲಕ್ಷಣಗಳು ಯಾವುವು?",
+        "hi": "अस्पताल में तुरंत किन खतरे के संकेतों की जानकारी देनी चाहिए?",
+        "ta": "மருத்துவமனையில் உடனடியாக தெரிவிக்க வேண்டிய அபாய அறிகுறிகள் யாவை?"
+      },
+      "answer": {
+        "en": "Tell the doctor immediately about the bite time and any: drooping eyelids (ptosis), double vision, slurred speech, difficulty swallowing or breathing, persistent bleeding from the bite/gums/urine, or rapidly spreading swelling and blisters.",
+        "kn": "ಕಚ್ಚಿದ ಸಮಯ ಹಾಗೂ ಕಣ್ಣುರೆಪ್ಪೆ ಜೋತುಬೀಳುವುದು, ಮಸುಕು ದೃಷ್ಟಿ, ಮಾತಿನಲ್ಲಿ ತೊದಲು, ನುಂಗಲು/ಉಸಿರಾಡಲು ಕಷ್ಟ, ವಸಡು ಅಥವಾ ಗಾಯದಿಂದ ನಿರಂತರ ರಕ್ತಸ್ರಾವ ಅಥವಾ ವೇಗವಾಗಿ ಹರಡುವ ಊತವನ್ನು ತಕ್ಷಣ ವೈದ್ಯರಿಗೆ ತಿಳಿಸಿ.",
+        "hi": "काटने का समय और पलकों का झुकना, दोहरी दृष्टि, बोलने में कठिनाई, सांस/निगलने में परेशानी, मसूड़ों या घाव से लगातार खून बहना या तेजी से फैलती सूजन की जानकारी तुरंत डॉक्टर को दें।",
+        "ta": "கடிபட்ட நேரம் மற்றும் கண் இமை தொங்குதல், இரட்டைப் பார்வை, பேச்சுக் குழறல், விழுங்க/மூச்சுவிட சிரமம், ஈறு/காயத்தில் தொடர் இரத்தப்போக்கு, வேகமான வீக்கம் ஆகியவற்றை மருத்துவரிடம் உடனே தெரிவிக்கவும்."
+      }
+    },
+    {
+      "id": "faq_catch_snake",
+      "keywords": ["catch", "kill", "photo", "snake", "identify", "ಹಾವು ಹಿಡಿ", "ಫೋಟೋ", "सांप पकड़ना", "फोटो", "பிடிக்க", "புகைப்படம்"],
+      "question": {
+        "en": "Should we catch, kill, or take a photo of the snake before going to the hospital?",
+        "kn": "ಆಸ್ಪತ್ರೆಗೆ ಹೋಗುವ ಮೊದಲು ಹಾವನ್ನು ಹಿಡಿಯಬೇಕೇ, ಕೊಲ್ಲಬೇಕೇ ಅಥವಾ ಫೋಟೋ ತೆಗೆಯಬೇಕೇ?",
+        "hi": "क्या अस्पताल जाने से पहले सांप को पकड़ना, मारना या फोटो खींचना चाहिए?",
+        "ta": "மருத்துவமனைக்குச் செல்லும் முன் பாம்பைப் பிடிக்கவோ, கொல்லவோ, படம் எடுக்கவோ வேண்டுமா?"
+      },
+      "answer": {
+        "en": "NO. Do NOT try to chase, capture, or kill the snake—this often causes a second bite. Never delay hospital transport for snake identification. Indian hospitals use polyvalent antivenom guided by clinical examination.",
+        "kn": "ಬೇಡ. ಹಾವನ್ನು ಹಿಡಿಯಲು ಅಥವಾ ಕೊಲ್ಲಲು ಹೋಗಬೇಡಿ—ಇದರಿಂದ ಮತ್ತೊಂದು ಕಡಿತವಾಗಬಹುದು. ಗುರುತಿಗಾಗಿ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗುವುದನ್ನು ತಡಮಾಡಬೇಡಿ.",
+        "hi": "नहीं। सांप को पकड़ने या मारने की कोशिश न करें—इससे दूसरा दंश हो सकता है। पहचान के लिए अस्पताल जाने में बिल्कुल देरी न करें।",
+        "ta": "வேண்டாம். பாம்பைப் பிடிக்கவோ கொல்லவோ முயற்சிக்க வேண்டாம்—இரண்டாவது கடி ஏற்படலாம். அடையாளம் காண்பதற்காக மருத்துவமனை பயணத்தைத் தாமதிக்க வேண்டாம்."
+      }
+    }
+  ]
+}

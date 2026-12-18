@@ -1,0 +1,73 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: snakesense-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-snakesense}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-snakesense_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-snakesense}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - snakesense_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-snakesense} -d ${POSTGRES_DB:-snakesense}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: snakesense-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    container_name: snakesense-api
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-snakesense}:${POSTGRES_PASSWORD:-snakesense_dev_password}@db:5432/${POSTGRES_DB:-snakesense}
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-secret-change-in-production}
+      STOCK_FRESHNESS_HOURS: ${STOCK_FRESHNESS_HOURS:-24}
+      EXPIRY_ALERT_DAYS: ${EXPIRY_ALERT_DAYS:-30}
+      SMS_PROVIDER: ${SMS_PROVIDER:-console}
+      DISPATCH_108_MODE: ${DISPATCH_108_MODE:-mock}
+      DISPATCH_108_WEBHOOK_URL: ${DISPATCH_108_WEBHOOK_URL:-}
+      DATA_RETENTION_DAYS: ${DATA_RETENTION_DAYS:-90}
+      OSRM_BASE_URL: ${OSRM_BASE_URL:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      GUIDANCE_FILE_PATH: /app/content/first_aid/guidance.v1.json
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: >
+      sh -c "alembic upgrade head && python -m scripts.seed && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    container_name: snakesense-web
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000/api/v1}
+      NEXT_PUBLIC_EMERGENCY_HELPLINE: ${NEXT_PUBLIC_EMERGENCY_HELPLINE:-108}
+      NEXT_PUBLIC_EMERGENCY_SMS_NUMBER: ${NEXT_PUBLIC_EMERGENCY_SMS_NUMBER:-+911080000108}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  snakesense_pgdata:
